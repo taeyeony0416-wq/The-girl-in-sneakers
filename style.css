@@ -1,0 +1,95 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle, #fdfbfb 0%, #ebedee 100%);
+    font-family: -apple-system, sans-serif;
+    overflow: hidden;
+}
+
+.scene {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px;
+}
+
+.book {
+    position: relative;
+    width: 400px;
+    height: 550px;
+    transform: rotateX(5deg) rotateY(0deg);
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.15);
+    border-radius: 4px 12px 12px 4px;
+}
+
+.book.is-open {
+    transform: rotateX(5deg) translateX(50%);
+}
+
+.leaf {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+}
+
+.leaf.flipped {
+    transform: rotateY(-180deg);
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    box-shadow: inset 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.page.front {
+    border-radius: 2px 8px 8px 2px;
+}
+
+.page.back {
+    transform: rotateY(180deg);
+    border-radius: 8px 2px 2px 8px;
+    box-shadow: inset -5px 0 15px rgba(0, 0, 0, 0.08);
+}
+
+/* 🔥 책표지 배경 완벽 제거 및 핏 맞춤 (최종 수정) */
+.page.cover {
+    /* 회색/흰색 여백이 완전히 안 보일 때까지 이미지를 145%로 크게 확대합니다. */
+    background-size: 145%;
+    /* 확대된 이미지를 정중앙에 배치하여 순수 책 표지 부분만 화면에 담습니다. */
+    background-position: 50% center;
+    background-color: #6a9abf;
+    box-shadow: inset 4px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.guide-text {
+    position: absolute;
+    bottom: 30px;
+    color: #888;
+    font-size: 0.9rem;
+}
